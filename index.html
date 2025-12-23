@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yeni Yıl Mektubum</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #fbe1ec, #f7c6da);
+      font-family: 'Playfair Display', serif;
+    }
+
+    .letter-container {
+      width: 90%;
+      max-width: 900px;
+      min-height: 70vh;
+      background: transparent;
+      border-radius: 16px;
+      padding: 0;
+      position: relative;
+    }
+
+    .content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .paper {
+      width: 100%;
+      max-width: 600px;
+      padding: 45px 35px 50px;
+      background: linear-gradient(#fffdf8, #fff8ef);
+      border: 1px solid #e2cfae;
+      border-radius: 6px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+      margin-bottom: 20px;
+    }
+
+    .touch-letter {
+      font-size: clamp(1.6rem, 5vw, 2.4rem);
+      font-family: 'Great Vibes', cursive;
+      color: #7a4a2e;
+      cursor: pointer;
+      padding: 25px 40px;
+      background: #fffaf3;
+      border: 2px solid #d8b48a;
+      border-radius: 6px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+      transition: transform 0.3s ease, opacity 0.3s ease;
+      margin-bottom: 20px;
+    }
+
+    .touch-letter:hover { transform: scale(1.05); }
+
+    .slider {
+      width: 100%;
+      max-width: 600px;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      border-radius: 12px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+    }
+
+    .slider img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: opacity 1s ease;
+    }
+
+    .message {
+      display: none;
+      animation: fadeIn 1s ease forwards;
+      font-size: clamp(1rem, 3.5vw, 1.3rem);
+      line-height: 1.8;
+      color: #7a2e4a;
+      padding: 40px 30px;
+      max-width: 700px;
+      background: linear-gradient(135deg, #fff0f6, #ffe4ec);
+      border-radius: 16px;
+      box-shadow: 0 20px 40px rgba(255, 105, 180, 0.25);
+    }
+
+    .love-line {
+      margin-top: 30px;
+      font-weight: 700;
+      font-size: clamp(1.2rem, 4vw, 1.6rem);
+      color: #c44569;
+    }
+
+    .signature {
+      margin-top: 25px;
+      text-align: right;
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(1.4rem, 4vw, 2rem);
+      color: #b03060;
+    }
+    }
+
+    .message h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.5rem, 7vw, 4rem);
+      margin-bottom: 20px;
+      color: #c44569;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .letter-banner {
+      position: absolute;
+      inset: 0;
+      border-radius: 20px;
+      z-index: 0;
+      overflow: hidden;
+      background: linear-gradient(135deg, #fff7fb, #f7ddea);
+      box-shadow: 0 30px 60px rgba(0,0,0,0.28);
+    }
+
+    /* Zarf kağıt dokusu */
+    .letter-banner::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        45deg,
+        rgba(255,255,255,0.35),
+        rgba(255,255,255,0.35) 2px,
+        rgba(255,200,220,0.25) 2px,
+        rgba(255,200,220,0.25) 7px
+      );
+      pointer-events: none;
+    }
+
+    /* Üst zarf kapağı */
+    .flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 55%;
+      background: linear-gradient(135deg, #fdeaf2, #f6c1d6);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transform: rotateX(0deg);
+      transition: transform 1.2s ease;
+      box-shadow: inset 0 -6px 12px rgba(196,69,105,0.25);
+    }
+
+    .letter-banner.open .flap {
+      transform: rotateX(180deg);
+    }
+
+    /* Alt zarf gölgesi */
+    .letter-banner::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 40%;
+      background: linear-gradient(to top, rgba(0,0,0,0.15), transparent);
+    }
+
+    
+
+    
+
+    .content { position: relative; z-index: 1; }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+<div class="letter-container">
+  <div class="letter-banner" id="letterBanner">
+    <div class="flap"></div>
+  </div>
+  <div class="content">
+
+    <div class="touch-letter" id="touch">Dokun 💌</div>
+
+    <div class="slider" id="slider">
+      <img id="slide" src="foto1.jpg" alt="Biz" />
+    </div>
+
+    <div id="message" class="message">
+  <p data-text="Bu güzel yıla girerken ki tek dileğim sensin bitanem. Umarım 04.04.2025 tarihinden bu yana oldugumuz gibi zaman zaman tartışşsakta (Şuan aklıma Liyanın Sıla Abla'ya doğum gününde yazdığı şey geldi 🙂) herneyse zaman zaman tartışsakta anlaşamasakta ben senin hep yanındayım minam bu yıl ve ilerleyen yıllardada söz hep yanında olacağım. O gülen gözlerini hiç soldurmadan,o neşeli hallerini bir an bile karşılıksız bırakmadan ömrünün sonuna kadar senin ellerinden tutacağım. inşallahüü teala Allah bize bu yıl bol bereket işimizde gücümüzde salak müşterilerimize karşı sabırlar başarılar verir"></p>
+  <p data-text="Seni çok ama çok seviyorum, iyi ki varsın. Hep de olman dileğiyle… Nice mutlu, huzurlu ve beraber olduğumuz senelere." class="love-line"></p>
+  <p class="signature">Sevgilin…</p>
+</div>
+
+  </div>
+</div>
+
+<script>
+const touch = document.getElementById('touch');
+const message = document.getElementById('message');
+const slide = document.getElementById('slide');
+const slider = document.getElementById('slider');
+
+const photos = [
+  'foto1.jpg',
+  'foto2.jpg',
+  'foto3.jpg',
+  'foto4.jpg',
+  'foto5.jpg',
+  'foto6.jpg',
+  'foto7.jpg',
+  'foto8.jpg',
+  'foto9.jpg',
+  'foto10.jpg'
+];
+let index = 0;
+
+setInterval(() => {
+  slide.style.opacity = '0';
+  setTimeout(() => {
+    index = (index + 1) % photos.length;
+    slide.src = photos[index];
+    slide.style.opacity = '1';
+  }, 800);
+}, 3000);
+
+touch.addEventListener('click', () => {
+  touch.style.display = 'none';
+  slider.style.display = 'none';
+  const banner = document.getElementById('letterBanner');
+  if (banner) banner.classList.add('open');
+
+  setTimeout(() => {
+    if (banner) banner.style.display = 'none';
+    message.style.display = 'block';
+    typeWriter();
+  }, 1200);
+});
+
+function typeWriter() {
+  const elements = message.querySelectorAll('[data-text]');
+  let elIndex = 0;
+
+  function writeNext() {
+    if (elIndex >= elements.length) return;
+    const el = elements[elIndex];
+    const text = el.getAttribute('data-text');
+    el.textContent = '';
+    let charIndex = 0;
+
+    const interval = setInterval(() => {
+      el.textContent += text.charAt(charIndex);
+      charIndex++;
+      if (charIndex >= text.length) {
+        clearInterval(interval);
+        elIndex++;
+        setTimeout(writeNext, 300);
+      }
+    }, 40);
+  }
+
+  writeNext();
+}
+</script>
+
+</body>
+</html>
